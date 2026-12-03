@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaniya T. Johnson, Esq.</title>
+<meta name="description" content="Privacy and AI attorney who works inside engineering teams and builds her own legal tools. CIPT. Admitted in D.C. and New Jersey.">
+<meta property="og:title" content="Shaniya T. Johnson, Esq.">
+<meta property="og:description" content="Privacy and AI attorney. Privacy, AI, and technology transactions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stjohnson.github.io/">
+<meta property="og:image" content="https://stjohnson.github.io/img/portrait-bw.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://stjohnson.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
+<style>
+/* Concept: calm and spacious. One typeface, off-white ground, charcoal ink, one muted harbor blue. A slow drifting network behind the opening; everything below is something to touch, styled quietly. */
+:root{
+  --bg:#fbfbf9; --paper:#ffffff; --soft:#f3f4f1; --ink:#171818; --muted:#565a5f; --rule:#e6e6e1;
+  --accent:#4d7382; --accent-soft:#e6eef0;
+  --ok:#3d7354; --ok-soft:#e5efe8; --amber:#97682a; --amber-soft:#f4ebdc; --stop:#a2463e; --stop-soft:#f5e3e0;
+  --font:"Albert Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111314; --paper:#171a1c; --soft:#1d2123; --ink:#ececE8; --muted:#a0a5aa; --rule:#2a2f32;
+  --accent:#8fb3c1; --accent-soft:#1f3038;
+  --ok:#86c79f; --ok-soft:#18291f; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111314; --paper:#171a1c; --soft:#1d2123; --ink:#ececE8; --muted:#a0a5aa; --rule:#2a2f32;
+  --accent:#8fb3c1; --accent-soft:#1f3038;
+  --ok:#86c79f; --ok-soft:#18291f; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.label{font:600 12px/1 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-family:var(--font);text-wrap:balance}
+h1{font-weight:500;font-size:clamp(40px,6vw,74px);line-height:1.04;letter-spacing:-.025em}
+h2{font-weight:500;font-size:clamp(30px,3.8vw,46px);line-height:1.1;letter-spacing:-.02em}
+h3{font-weight:600;font-size:19px;line-height:1.35;letter-spacing:-.005em}
+p{margin:0;max-width:62ch}
+.small{font-size:13.5px;color:var(--muted)}
+kbd{font:500 11px var(--font);border:1px solid var(--rule);border-radius:4px;padding:1px 5px;background:var(--paper)}
+
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.mark i{font-style:normal;font-weight:400;font-size:22px;letter-spacing:-.02em;padding-right:14px;border-right:1px solid var(--rule);line-height:1}
+.mark span{font:600 12px var(--font);letter-spacing:.22em;text-transform:uppercase}
+.navr{display:flex;align-items:center;gap:6px}
+.links{display:flex;gap:22px;margin-right:14px;font-size:14.5px}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--ink)}
+.ib{height:36px;min-width:36px;padding:0 10px;border-radius:4px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.ib:hover{color:var(--ink);border-color:var(--rule)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 14.5px var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.line{background:transparent;color:var(--ink)}
+@media (max-width:900px){.links{display:none}}
+@media (max-width:560px){.mark span{display:none}.mark i{border:0;padding:0}}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);background:linear-gradient(180deg,var(--accent-soft) 0%,var(--bg) 78%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding-block:clamp(90px,13vw,150px) clamp(70px,9vw,110px)}
+.hero h1 .swap{display:inline-block;transition:opacity .35s}
+.hero h1 .who{color:var(--accent)}
+.hero h1{min-height:2.1em}
+.hero .lede{font-size:clamp(17px,1.8vw,19px);color:var(--muted);max-width:50ch;font-weight:400}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.credline{font:500 12px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:8px}
+
+.stats{display:grid;grid-template-columns:repeat(6,1fr);padding-block:44px;border-bottom:1px solid var(--rule)}
+.st{padding:0 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.st + .st{border-left:1px solid var(--rule)}
+.st:first-child{padding-left:0}
+.st b{font:500 clamp(34px,3.8vw,48px)/1 var(--font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st span{font-size:13.5px;line-height:1.45;color:var(--muted)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr);row-gap:30px}.st:nth-child(4){border-left:0;padding-left:0}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.st{border-left:0!important;padding-left:0!important}}
+
+section.block{padding-block:110px 0;display:flex;flex-direction:column;gap:36px;scroll-margin-top:72px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:720px}
+.head p{color:var(--muted);font-weight:400;font-size:18px}
+
+.net{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+.graph{position:relative;margin:0;aspect-ratio:1/.9;border:1px solid var(--rule);border-radius:6px;background:var(--paper);overflow:hidden;touch-action:none;min-width:0}
+.graph canvas{width:100%;height:100%;display:block;cursor:grab}
+.graph canvas.dragging{cursor:grabbing}
+.graph .small{position:absolute;top:16px;left:18px}
+.tip{position:absolute;left:18px;right:18px;bottom:18px;background:var(--soft);border-radius:4px;padding:14px 16px;font-size:15px;line-height:1.5;display:grid;gap:3px}
+.tip b{font:500 11.5px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.notes{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.note{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;gap:8px}
+.note p{color:var(--muted);font-size:15.5px;font-weight:400}
+@media (max-width:880px){.net{grid-template-columns:1fr}}
+
+.xl{display:grid;grid-template-columns:280px 1fr;gap:28px}
+.xl-list{display:flex;flex-direction:column;border-top:1px solid var(--rule);min-width:0}
+.xl-item{text-align:left;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:14px 4px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15.5px;color:var(--muted);transition:color .2s}
+.xl-item small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.xl-item:hover{color:var(--ink)}
+.xl-item[aria-pressed="true"]{color:var(--ink);padding-left:14px;box-shadow:inset 2px 0 0 var(--accent)}
+.xl-stage{background:var(--soft);border-radius:6px;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:26px;min-width:0}
+.switch{display:inline-flex;align-self:flex-start;border:1px solid var(--rule);border-radius:3px;padding:3px;background:var(--paper)}
+.switch button{border:0;background:transparent;color:var(--muted);font-size:13.5px;padding:7px 14px;border-radius:2px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.say{font:400 clamp(24px,3vw,34px)/1.3 var(--font);letter-spacing:-.015em;transition:opacity .3s,transform .3s}
+.say.out{opacity:0;transform:translateY(6px)}
+.why{font-size:14px;color:var(--accent)}
+.cipt{display:flex;gap:18px;align-items:center;border-top:1px solid var(--rule);padding-top:22px;font-size:15px;color:var(--muted);font-weight:400}
+.cipt b{color:var(--ink);font-weight:500}
+.seal{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid var(--accent);display:grid;place-items:center;text-align:center;font:500 10px/1.25 var(--font);letter-spacing:.16em;color:var(--accent)}
+@media (max-width:860px){.xl{grid-template-columns:1fr}}
+
+.sim{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.panel{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.q{display:grid;gap:9px}
+.q .ql{font-size:15px;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--rule);background:transparent;border-radius:3px;padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--muted);transition:all .15s}
+.seg button:hover{color:var(--ink);border-color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sim-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.mx{display:grid;grid-template-columns:12px repeat(5,28px);grid-template-rows:repeat(5,28px) 12px;gap:4px;font-size:10px;color:var(--muted)}
+.mx .c{border-radius:3px;transition:opacity .3s,box-shadow .3s}
+.mx .c.hit{opacity:1!important;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+.mx .ax{display:grid;place-items:center}
+.score b{display:block;font:500 60px/1 var(--font);letter-spacing:-.04em}
+.band{display:inline-block;font:500 11.5px var(--font);letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:3px;margin-top:8px}
+.band.low{background:var(--ok-soft);color:var(--ok)} .band.med{background:var(--amber-soft);color:var(--amber)} .band.high{background:var(--stop-soft);color:var(--stop)}
+.det{font-size:20px;font-weight:400;margin-top:4px}
+.conds{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
+.conds li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14.5px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.conds li i{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.conds li i.c{color:var(--amber)} .conds li i.b{color:var(--stop)} .conds li i.k{color:var(--ok)}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+
+.win{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto}
+.tab{border:0;border-bottom:2px solid transparent;background:transparent;padding:16px 20px;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.win-body{display:grid;grid-template-columns:1.25fr 1fr;min-height:380px}
+.pane{padding:26px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--soft)}
+.desc{padding:30px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.desc p{color:var(--muted);font-size:15.5px;font-weight:400}
+.sample{align-self:flex-start;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+@media (max-width:860px){.win-body{grid-template-columns:1fr}.pane{border-right:0;border-bottom:1px solid var(--rule)}}
+.sentence{font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+select{font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:6px 8px;max-width:100%}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%}
+.v{font-size:12px;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.v.ok{background:var(--ok-soft);color:var(--ok)} .v.cond{background:var(--amber-soft);color:var(--amber)} .v.no{background:var(--stop-soft);color:var(--stop)}
+.chartwrap{position:relative}
+.chartwrap svg.yoy{position:absolute;left:0;top:0;width:100%;height:150px;pointer-events:none;overflow:visible}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.refresh{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid var(--rule);background:var(--paper);border-radius:3px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.refresh:hover{border-color:var(--ink)}
+.refresh svg{transition:transform .9s ease}
+.refresh.spin svg{transform:rotate(360deg)}
+.stamp{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--accent);opacity:.6;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:0;border-top:2px dashed var(--ink);background:none;opacity:1;border-radius:0}
+.delta{font-size:12px;margin-top:2px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:1px solid var(--rule)}
+.chart button{flex:1;border:0;padding:0;background:var(--accent);opacity:.35;border-radius:2px 2px 0 0;cursor:pointer;min-width:0;transition:opacity .2s,height .5s ease}
+.chart button[aria-pressed="true"],.chart button:hover{opacity:1}
+.axis{display:flex;gap:8px;font-size:11px;color:var(--muted)}.axis span{flex:1;text-align:center}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.kpis b{display:block;font:400 28px var(--font);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.req{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:13.5px}
+.req .id{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.map svg{width:100%;height:auto;display:block}
+.map path{transition:stroke-opacity .2s}
+.calc{display:grid;gap:10px;font-size:14.5px}.calc label{font-weight:500}.calc select{width:100%}
+.answer{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:16px;display:grid;gap:4px}
+.answer b{font:400 28px var(--font);letter-spacing:-.02em}
+
+.route{display:grid;border-top:1px solid var(--rule)}
+.stop{display:grid;grid-template-columns:150px 22px 1fr;gap:18px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);padding:22px 0;cursor:pointer;align-items:start;color:var(--ink)}
+.stop .when{font-size:13px;color:var(--muted);letter-spacing:.06em;padding-top:4px}
+.stop .pin{width:11px;height:11px;border-radius:50%;border:1px solid var(--accent);margin-top:8px;justify-self:center;transition:background .2s}
+.stop[aria-expanded="true"] .pin{background:var(--accent)}
+.stop .org{font-size:21px;font-weight:400;letter-spacing:-.01em}
+.stop .role{font-size:14.5px;color:var(--muted)}
+.stop ul{margin:12px 0 0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:15.5px;font-weight:400}
+.stop ul[hidden]{display:none}
+@media (max-width:640px){.stop{grid-template-columns:18px 1fr}.stop .when{grid-column:2;grid-row:1;padding:0}.stop .pin{grid-column:1;grid-row:1/3}.stop > span:last-child{grid-column:2}}
+
+.creds{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.cr{padding:26px 22px 26px 0;display:grid;gap:8px;align-content:start;min-width:0}
+.cr + .cr{padding-left:22px;border-left:1px solid var(--rule)}
+.cr b{font-size:18px;font-weight:500}
+.cr span{color:var(--muted);font-size:15px;font-weight:400}
+@media (max-width:820px){.creds{grid-template-columns:1fr}.cr + .cr{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+.lab{background:var(--soft);border-radius:6px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,48px)}
+.lab-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab-copy p{color:var(--muted)}
+.lab-copy h3{font-size:24px;font-weight:500;letter-spacing:-.015em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px;margin-top:8px;padding-top:20px;border-top:1px solid var(--rule)}
+.nums div{font-size:13px;color:var(--muted);line-height:1.35}
+.nums b{display:block;font:500 28px/1.1 var(--font);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.routines{display:flex;flex-direction:column;min-width:0}
+.routines .label{margin-bottom:12px}
+.rt{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-bottom:0;cursor:pointer;color:var(--ink)}
+.rt:last-child{border-bottom:1px solid var(--rule)}
+.rt .ic{width:36px;height:36px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--accent)}
+.rt b{display:block;font-weight:600;font-size:15.5px}
+.rt small{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.rt .sw{width:34px;height:20px;border-radius:999px;background:var(--rule);position:relative;transition:background .2s;flex:none}
+.rt .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.rt[aria-pressed="true"] .sw{background:var(--accent)}
+.rt[aria-pressed="true"] .sw::after{transform:translateX(14px)}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+
+
+.contact{margin-top:72px;border-top:1px solid var(--rule);padding-block:56px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;scroll-margin-top:72px}
+.c-head{display:flex;align-items:center;gap:22px}
+.contact p{color:var(--muted);font-weight:400;margin-top:20px;font-size:18px}
+.hs{display:grid;gap:10px}
+.hs-lines{font-size:13.5px;color:var(--muted);line-height:1.9}
+.hs-lines:empty{display:none}
+.hs-lines .on{color:var(--accent)}
+.cline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--rule);min-width:0}
+.cline span{overflow-wrap:anywhere;font-size:17px}
+.cline button,.cline a.go{font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:6px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.cline button:hover,.cline a.go:hover{border-color:var(--ink)}
+.syn{justify-self:start;font-size:13.5px;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:8px 14px;cursor:pointer}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{padding-block:24px 44px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--rule)}
+
+dialog.pal{border:1px solid var(--rule);border-radius:6px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -30px rgba(0,0,0,.35)}
+dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--rule);padding:16px 18px;font-size:16px;background:transparent;outline:none}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:320px;overflow:auto}
+.pal li button{width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:3px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.pal li button small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pal li button.sel{background:var(--soft)}
+
+
+/* photos */
+.about-photo{margin:56px 0 0;position:relative;border-radius:6px;overflow:hidden;background:var(--soft)}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:2000/978;object-fit:cover;object-position:75% 30%}
+.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.25) 38%,transparent 58%);pointer-events:none}
+.about-photo figcaption{position:absolute;z-index:1;left:clamp(22px,4.5vw,56px);top:50%;transform:translateY(-50%);max-width:30ch;display:grid;gap:14px;color:#1b1d1f}
+.about-photo figcaption .label{color:#4a4f54}
+.about-photo figcaption p{font:400 clamp(18px,2vw,24px)/1.4 var(--font);letter-spacing:-.01em}
+@media (max-width:720px){.about-photo img{aspect-ratio:4/3;object-position:88% 30%}.about-photo::after{display:none}.about-photo figcaption{position:static;transform:none;padding:22px 4px 6px;color:var(--ink);max-width:none}.about-photo figcaption .label{color:var(--muted)}.about-photo{background:transparent}}
+.me{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:var(--accent-soft);overflow:hidden}
+.me img{position:absolute;width:180%;max-width:none;height:auto;left:-27%;top:-40%}
+
+.lede strong,.head p strong,.note p strong,.cipt strong{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="#top"><i>SJ</i><span>Shaniya T. Johnson</span></a>
+    <div class="navr">
+      <nav class="links" aria-label="Sections"><a href="#how">How I work</a><a href="#review">Run a review</a><a href="#built">What I built</a><a href="#experience">Experience</a></nav>
+      <button class="ib" id="openPal" type="button" aria-label="Jump to a section"><kbd>⌘K</kbd></button>
+      <button class="ib" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <canvas id="drift" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <span class="label">Privacy · AI · Technology transactions</span>
+      <h1>The lawyer<br><span class="swap" id="swap" aria-live="off"><span class="who">engineers</span> actually loop in.</span></h1>
+      <p class="lede">I’m Shaniya, a <strong>privacy and AI attorney</strong> at Internet2, which runs the national research and education network. I work alongside <strong>security, engineering, and product teams</strong> and the leaders they report to, negotiate the deals behind their work, and build my own legal tools when the right one doesn’t exist.</p>
+      <div class="cta"><a class="btn" href="#contact">Get in touch</a><a class="btn line" href="#built">See the work</a></div>
+      <div class="credline"><span>J.D.</span><span>IAPP CIPT</span><span>Bar · D.C. &amp; New Jersey</span><span>Baltimore, MD</span></div>
+    </div>
+  </section>
+
+<div class="wrap">
+  <div class="stats" aria-label="At a glance">
+    <div class="st"><b data-count="6" data-suffix="+">6+</b><span>years across law firm, in-house, Big Four, and government work</span></div>
+    <div class="st"><b data-count="400" data-suffix="+">400+</b><span>technology and commercial matters in two years</span></div>
+    <div class="st"><b data-count="7" data-suffix=" days">7 days</b><span>median turnaround</span></div>
+    <div class="st"><b data-count="13">13</b><span>AI tools scored for privacy risk</span></div>
+    <div class="st"><b data-count="5">5</b><span>AI connector reviews, approved with conditions</span></div>
+    <div class="st"><b data-count="214">214</b><span>records of processing maintained</span></div>
+  </div>
+
+  <figure class="about-photo">
+    <img src="img/office.jpg" alt="Shaniya T. Johnson standing in an office hallway" width="2000" height="978" loading="lazy">
+    <figcaption><span class="label">About</span><p>Privacy and AI attorney in Baltimore, admitted in D.C. and New Jersey.</p></figcaption>
+  </figure>
+
+  <section class="block" id="how">
+    <div class="head">
+      <span class="label">How I work</span>
+      <h2>I sit with the people building the technology.</h2>
+      <p>I’ve spent much of my career <strong>embedded with engineers and statisticians</strong>. That’s how I learned how data really moves, and why teams bring me in at the whiteboard stage instead of the week before launch.</p>
+    </div>
+    <div class="net">
+      <figure class="graph">
+        <span class="small">Drag a node. Hover a team.</span>
+        <canvas id="topo" role="img" aria-label="Interactive network with Legal connected to Engineering, Security, Product, Data science, Procurement, and Leadership"></canvas>
+        <div class="tip" aria-live="polite"><b id="tipT">Legal</b><span id="tipB">The node in the middle. Hover any team to see what I do with them.</span></div>
+      </figure>
+      <div class="notes">
+        <div class="note"><span class="label">Network</span><h3>Counsel to a network operator</h3><p>Internet2 connects U.S. colleges, universities, and research institutions to each other, to the cloud, and to federal partners. I advise on the agreements and federal requirements behind it, and I’m <strong>product counsel</strong> on new services like quantum networking.</p></div>
+        <div class="note"><span class="label">Early</span><h3>In the room while it’s being designed</h3><p>When a privacy fix is still a design choice, it’s cheap. I try to be there for that part.</p></div>
+        <div class="note"><span class="label">Yes, with conditions</span><h3>I scope instead of block</h3><p>When teams wanted AI connected to our core systems, I <strong>approved it with limits</strong> on access, retention, and training, so the work could move and the data stayed protected.</p></div>
+      </div>
+    </div>
+
+    <div class="head" style="margin-top:40px">
+      <span class="label">I speak both</span>
+      <h2>Legal says one thing. Engineering needs to hear another.</h2>
+      <p>Pick a requirement, then flip the switch.</p>
+    </div>
+    <div class="xl">
+      <div class="xl-list" id="xlList" role="group" aria-label="Requirements"></div>
+      <div class="xl-stage">
+        <div class="switch" role="group" aria-label="Which side">
+          <button type="button" id="sideL" aria-pressed="false">Legal says</button>
+          <button type="button" id="sideE" aria-pressed="true">Engineering hears</button>
+        </div>
+        <div style="display:grid;gap:12px">
+          <span class="label" id="xlLab">Engineering hears</span>
+          <div class="say" id="xlSay"></div>
+          <span class="why" id="xlWhy"></span>
+        </div>
+        <div class="cipt">
+          <div class="seal" aria-hidden="true">IAPP<br>CIPT</div>
+          <span><b>This is what my CIPT trains.</b> The Certified Information Privacy Technologist is the IAPP’s <strong>most technical certification</strong> and one of the harder ones to pass. It covers privacy engineering, data architecture, security controls, and AI, and it’s the shared vocabulary I use with technical teams.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="review">
+    <div class="head">
+      <span class="label">Run a review</span>
+      <h2>Try my risk assessment on an AI integration.</h2>
+      <p>I wrote the standard every new vendor, AI tool, and integration goes through at Internet2: five stages, three review tracks, six-domain scoring, and a register that tracks conditions until they’re done. This is a simplified version. Change the answers and watch the call change.</p>
+    </div>
+    <div class="sim">
+      <div class="panel" id="simCtrl"></div>
+      <div class="panel">
+        <div class="sim-top">
+          <div class="mx" id="mx" aria-label="Likelihood by impact matrix"></div>
+          <div class="score"><span class="small">Risk score</span><b id="sc">9</b><span class="band med" id="bd">Medium</span></div>
+        </div>
+        <div><span class="small">Determination</span><div class="det" id="det">Approved with conditions</div></div>
+        <ul class="conds" id="conds" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="built">
+    <div class="head">
+      <span class="label">What I built</span>
+      <h2>Nobody asked me to build these. They needed to exist.</h2>
+      <p><strong>Each tool is mine</strong>, from the idea to the working version. I build them with Claude in HTML, CSS, and JavaScript, with the data kept in structured JSON. The previews use sample data, because the real ones hold internal information.</p>
+    </div>
+    <div class="win">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="win-body"><div class="pane" id="pane"></div><div class="desc" id="desc"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="head">
+      <span class="label">Experience</span>
+      <h2>The route here.</h2>
+      <p>Law firm, in-house, Big Four, and government work. Open any stop.</p>
+    </div>
+    <div class="route" id="route"></div>
+  </section>
+
+  <section class="block" id="credentials">
+    <div class="head"><span class="label">Credentials</span></div>
+    <div class="creds">
+      <div class="cr"><span class="label">Certification</span><b>CIPT, IAPP</b><span>Certified Information Privacy Technologist. Also trained on the NIST AI Risk Management Framework.</span></div>
+      <div class="cr"><span class="label">Education</span><b>J.D., St. John’s University School of Law</b><span>B.S., cum laude, Frostburg State University</span></div>
+      <div class="cr"><span class="label">Bar admissions</span><b>District of Columbia and New Jersey</b><span>Based in Baltimore, Maryland.</span></div>
+    </div>
+    <div class="lab">
+      <div class="lab-copy">
+        <span class="label">Off the clock</span>
+        <h3>I run a home lab too.</h3>
+        <p>My house runs on a self-hosted smart home platform I set up and maintain myself, on my own hardware instead of a vendor’s cloud. It’s where I test ideas before I trust them: how devices talk to each other and what data they send.</p>
+        <p>Same habit as at work: if a tool doesn’t exist, I build it.</p>
+        <div class="tags"><span class="tag">Home Assistant</span><span class="tag">Geofencing</span><span class="tag">Template sensors</span><span class="tag">Local video</span><span class="tag">REST APIs</span><span class="tag">BGE API</span><span class="tag">JSON</span><span class="tag">Matter</span></div>
+        <div class="nums">
+          <div><b>581</b>connected entities</div><div><b>37</b>entity types</div><div><b>33</b>automations</div>
+          <div><b>15</b>scripts</div><div><b>100%</b>local cameras</div><div><b>4</b>dashboards</div>
+        </div>
+      </div>
+      <div class="routines">
+        <span class="label">A few things it does on its own</span>
+        <button type="button" class="rt" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Arms itself using our phones’ location</b><small>Geofencing on our phones arms the alarm once everyone leaves the home zone. Alerts are spoken on the house speakers, not sirens.</small></span><span class="sw" aria-hidden="true"></span></button><button type="button" class="rt" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><b>Cools on the cheap hours</b><small>Pulls live usage and rate data from BGE’s API and pre-cools before each peak. Same comfort, lower bill.</small></span><span class="sw" aria-hidden="true"></span></button><button type="button" class="rt" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3z"/><path d="m17 10 4-2v8l-4-2"/></svg></span><span><b>Cameras stay in the house</b><small>Video never leaves my network. A person spotted while we’re away triggers a snapshot and alert.</small></span><span class="sw" aria-hidden="true"></span></button><button type="button" class="rt" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span><span><b>Everything runs locally</b><small>Automations run on a server in my house, so they keep working when the internet doesn’t.</small></span><span class="sw" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <div class="c-head">
+        <div class="me"><img src="img/portrait.png" alt="Portrait of Shaniya T. Johnson" width="731" height="900" loading="lazy"></div>
+        <div><span class="label">Contact</span><h2 style="margin-top:12px">Let’s connect.</h2></div>
+      </div>
+      <p>I’m always happy to talk privacy, AI governance, or the tools I’ve been building. Email or LinkedIn is the best way to reach me.</p>
+    </div>
+    <div class="hs">
+      <div class="cline" style="border-top:1px solid var(--rule)"><span>Shaniyaj95@gmail.com</span><button type="button" id="copy">Copy</button></div>
+      <div class="cline"><span>linkedin.com/in/Sjohnson2020</span><a class="go" href="https://www.linkedin.com/in/Sjohnson2020/" target="_blank" rel="noopener">Open ↗</a></div>
+      <button class="syn" type="button" id="syn" style="margin-top:8px">Open a connection</button>
+      <div class="hs-lines" id="hs" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Shaniya T. Johnson, Esq.</span>
+    <span>Hand-built in HTML, CSS, and JavaScript. Views are my own and nothing here is legal advice. Tool previews use sample data.</span>
+  </footer>
+</div>
+</main>
+
+<dialog class="pal" id="pal" aria-label="Jump to">
+  <input id="palIn" type="text" placeholder="Jump to a section or action…" aria-label="Search sections and actions" autocomplete="off">
+  <ul id="palList"></ul>
+</dialog>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim();}
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var FONT='"Albert Sans", Helvetica, Arial, sans-serif';
+
+  try{var sv=localStorage.getItem('sj-theme');if(sv)root.setAttribute('data-theme',sv);}catch(e){}
+  function toggleTheme(){var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var n=dark?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('sj-theme',n);}catch(e){}drawTopo();drawMap();ddraw();}
+  $('theme').addEventListener('click',toggleTheme);
+
+  var sw=[['engineers','actually loop in.'],['security teams','call first.'],['general counsel','rely on.'],['technical teams','trust.'],['product teams','want early.']],si=0;
+  if(!RM)setInterval(function(){var el=$('swap');el.style.opacity=0;setTimeout(function(){si=(si+1)%sw.length;el.innerHTML='<span class="who">'+sw[si][0]+'</span> '+sw[si][1];el.style.opacity=1;},350);},3800);
+
+  /* hero ambient drift */
+  var dc=$('drift'),dx=dc.getContext('2d'),DW=0,DH=0,pts=[];
+  function dsize(){var r=dc.getBoundingClientRect(),d=window.devicePixelRatio||1;DW=r.width;DH=r.height;dc.width=DW*d;dc.height=DH*d;dx.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(70,DW/18));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*DW,y:Math.random()*DH,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.12});}
+  function ddraw(){dx.clearRect(0,0,DW,DH);var ac=css('--accent');dx.strokeStyle=ac;dx.fillStyle=ac;
+    for(var i=0;i<pts.length;i++){var a=pts[i];for(var j=i+1;j<pts.length;j++){var b=pts[j],ex=a.x-b.x,ey=a.y-b.y,dd=ex*ex+ey*ey;if(dd<16000){dx.globalAlpha=(1-dd/16000)*.16;dx.lineWidth=1;dx.beginPath();dx.moveTo(a.x,a.y);dx.lineTo(b.x,b.y);dx.stroke();}}}
+    dx.globalAlpha=.28;pts.forEach(function(p){dx.beginPath();dx.arc(p.x,p.y,1.6,0,7);dx.fill();});dx.globalAlpha=1;}
+  function dtick(){pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>DW)p.vx*=-1;if(p.y<0||p.y>DH)p.vy*=-1;});ddraw();requestAnimationFrame(dtick);}
+  dsize();window.addEventListener('resize',function(){dsize();ddraw();});if(RM)ddraw();else dtick();
+
+  /* network graph */
+  var cv=$('topo'),ctx=cv.getContext('2d');
+  var N=[
+    {l:'Legal',x:.5,y:.4,c:1,t:'The node in the middle. Hover any team to see what I do with them.'},
+    {l:'Engineering',x:.2,y:.15,t:'Product counsel at the whiteboard stage, including new services like quantum networking.'},
+    {l:'Security',x:.8,y:.14,t:'Risk assessments and AI connector reviews, scored on the same standard.'},
+    {l:'Product',x:.87,y:.44,t:'Terms of use and privacy policies, including for an AI assistant.'},
+    {l:'Data science',x:.7,y:.66,t:'Years embedded with statisticians: how data moves, what gets kept, what a model learns.'},
+    {l:'Procurement',x:.29,y:.66,t:'200+ technology and commercial deals a year with a 7-day median turnaround.'},
+    {l:'Leadership',x:.11,y:.42,t:'Plain-English risk calls, backed by a contract metrics dashboard I built.'}
+  ];
+  var E=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[1,6],[3,4],[2,3],[5,6],[4,5]];
+  var pk=E.map(function(e,i){return{e:i,t:Math.random(),s:.0018+Math.random()*.0025,d:Math.random()<.5?1:-1};});
+  var hover=-1,drag=-1,burst=0,W=0,H=0;
+  function size(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+  function P(n){return[n.x*W,n.y*H];}
+  function rad(n){return n.c?Math.max(32,W*.075):Math.max(6,W*.013);}
+  function drawTopo(){if(!W)return;ctx.clearRect(0,0,W,H);
+    var ink=css('--ink'),ac=css('--accent'),rule=css('--rule'),paper=css('--paper'),muted=css('--muted');
+    E.forEach(function(e){var a=P(N[e[0]]),b=P(N[e[1]]),hot=(hover>-1&&(e[0]===hover||e[1]===hover))||(burst>0&&e[0]===0);
+      ctx.strokeStyle=hot||e[0]===0?ac:rule;ctx.globalAlpha=hot?.9:(e[0]===0?.35:1);ctx.lineWidth=hot?2:1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+    pk.forEach(function(p){var e=E[p.e],a=P(N[e[0]]),b=P(N[e[1]]),t=p.d>0?p.t:1-p.t;ctx.fillStyle=e[0]===0?ac:muted;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,2.4,0,7);ctx.fill();});
+    ctx.globalAlpha=1;
+    if(burst>0){var c=P(N[0]);ctx.strokeStyle=ac;ctx.globalAlpha=burst*.7;ctx.beginPath();ctx.arc(c[0],c[1],rad(N[0])+(1-burst)*W*.3,0,7);ctx.stroke();ctx.globalAlpha=1;}
+    N.forEach(function(n,i){var p=P(n),r=rad(n);
+      if(n.c){ctx.fillStyle=ink;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();ctx.fillStyle=paper;ctx.font='400 '+Math.max(14,W*.03)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.l,p[0],p[1]);}
+      else{ctx.fillStyle=i===hover?ac:paper;ctx.strokeStyle=i===hover?ac:ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(p[0],p[1],r*(i===hover?1.3:1),0,7);ctx.fill();ctx.stroke();
+        ctx.fillStyle=ink;ctx.font='400 '+Math.max(12,W*.024)+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(n.l,p[0],p[1]+r+8);}});}
+  function hit(x,y){for(var i=N.length-1;i>=0;i--){var p=P(N[i]),r=rad(N[i])+12;if((x-p[0])*(x-p[0])+(y-p[1])*(y-p[1])<r*r)return i;}return -1;}
+  function setTip(i){var n=N[i<0?0:i];$('tipT').textContent=n.l;$('tipB').textContent=n.t;}
+  function pos(ev){var r=cv.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top];}
+  cv.addEventListener('pointerdown',function(ev){var q=pos(ev),i=hit(q[0],q[1]);if(i>-1){drag=i;cv.setPointerCapture(ev.pointerId);cv.classList.add('dragging');if(i===0)burst=1;hover=i;setTip(i);}});
+  cv.addEventListener('pointermove',function(ev){var q=pos(ev);if(drag>-1){N[drag].x=Math.min(.92,Math.max(.08,q[0]/W));N[drag].y=Math.min(.74,Math.max(.08,q[1]/H));if(RM)drawTopo();return;}
+    var i=hit(q[0],q[1]);if(i!==hover){hover=i;if(i>-1)setTip(i);if(RM)drawTopo();}});
+  function up(){drag=-1;cv.classList.remove('dragging');}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',function(){if(drag<0){hover=-1;setTip(0);if(RM)drawTopo();}});
+  function tick(){pk.forEach(function(p){p.t+=p.s*(burst>0?3:1);if(p.t>1)p.t=0;});if(burst>0)burst=Math.max(0,burst-.012);drawTopo();requestAnimationFrame(tick);}
+  size();window.addEventListener('resize',function(){size();drawTopo();});if(RM)drawTopo();else tick();
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){drawTopo();drawMap();ddraw();});}catch(e){}
+
+  /* count-up */
+  var counted=false;
+  function countUp(){if(counted||RM)return;counted=true;document.querySelectorAll('[data-count]').forEach(function(el){var to=+el.dataset.count,suf=el.dataset.suffix||'',t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp();io.disconnect();}});},{threshold:.5});io.observe(document.querySelector('.stats'));}
+
+  /* translator */
+  var XL=[
+    {k:'Data minimization',tag:'GDPR',L:'Collect only the personal data you need for the purpose.',En:'Request only the scopes the feature needs. Read-only unless a write is truly required.',w:'least privilege'},
+    {k:'Storage limitation',tag:'Retention',L:'Don’t keep personal data longer than necessary.',En:'Set a TTL on it. Zero retention on the vendor side, and logs purge on a schedule.',w:'TTLs and purge jobs'},
+    {k:'No training on our data',tag:'AI terms',L:'The vendor may not use our content to train or improve its models.',En:'Enterprise tier with training off, confirmed in the admin console, and the contract says so too.',w:'config plus contract'},
+    {k:'Purpose limitation',tag:'GDPR',L:'Use data only for the purposes you told people about.',En:'Tag every data flow with its purpose in the data map. A new purpose means a new review.',w:'tagged data flows'},
+    {k:'Right of access',tag:'DSAR',L:'People can ask for a copy of their personal data, on a deadline.',En:'Every system needs a search-by-person path and an export format, and the clock starts at verification.',w:'searchable and exportable'},
+    {k:'CUI handling',tag:'Federal',L:'Controlled Unclassified Information stays within approved systems.',En:'Hard block. CUI never goes into any AI tool. Label it at the source and enforce it at the connector.',w:'block at the connector'},
+    {k:'Privacy by design',tag:'CIPT',L:'Build privacy into the product, not onto it.',En:'Privacy review is a step in the design doc, not a gate the week before launch.',w:'a design-doc step'}
+  ];
+  var xi=0,side='E',first=true;
+  function xlRender(){
+    $('xlList').innerHTML=XL.map(function(x,i){return '<button type="button" class="xl-item" aria-pressed="'+(i===xi)+'" data-i="'+i+'">'+esc(x.k)+'<small>'+esc(x.tag)+'</small></button>';}).join('');
+    var say=$('xlSay'),inst=first||RM;first=false;if(!inst)say.classList.add('out');
+    setTimeout(function(){var x=XL[xi];say.textContent=side==='L'?x.L:x.En;$('xlLab').textContent=side==='L'?'Legal says':'Engineering hears';$('xlWhy').textContent=side==='L'?'Flip the switch to hear it the other way.':'In practice: '+x.w;say.classList.remove('out');},inst?0:180);
+    $('sideL').setAttribute('aria-pressed',side==='L');$('sideE').setAttribute('aria-pressed',side==='E');}
+  $('xlList').addEventListener('click',function(e){var b=e.target.closest('.xl-item');if(!b)return;xi=+b.dataset.i;xlRender();});
+  $('sideL').addEventListener('click',function(){side='L';xlRender();});
+  $('sideE').addEventListener('click',function(){side='E';xlRender();});
+  xlRender();
+
+  /* simulator */
+  var Q=[
+    {q:'What data can it reach?',o:['Public','Internal','Personal','Confidential'],v:2},
+    {q:'What can it do?',o:['Read only','Read + low-risk writes','Full write or admin'],v:1},
+    {q:'How long does the vendor keep it?',o:['Zero retention','30 days','Indefinitely'],v:0},
+    {q:'Does the vendor train on it?',o:['No','Unless we opt out','Yes'],v:0},
+    {q:'How does it roll out?',o:['Admin-controlled','Pilot group','Everyone at once'],v:2}
+  ];
+  function simCtrl(){$('simCtrl').innerHTML=Q.map(function(q,qi){return '<div class="q"><span class="ql">'+esc(q.q)+'</span><div class="seg" role="group" aria-label="'+esc(q.q)+'">'+q.o.map(function(o,oi){return '<button type="button" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+(q.v===oi)+'">'+esc(o)+'</button>';}).join('')+'</div></div>';}).join('')+'<span class="small">Simplified demo with sample logic. The real standard scores six domains across three review tracks.</span>';}
+  $('simCtrl').addEventListener('click',function(e){var b=e.target.closest('button[data-q]');if(!b)return;Q[+b.dataset.q].v=+b.dataset.o;simCtrl();simRun();});
+  var built=false;
+  function simRun(){
+    var d=Q[0].v,a=Q[1].v,r=Q[2].v,t=Q[3].v,ro=Q[4].v;
+    var impact=Math.min(5,1+d+(a===2?1:0)),like=Math.min(5,Math.max(1,1+a+r+(t===2?2:t)+(ro===2?1:0)-(d===0?1:0)));
+    var s=impact*like,band=s>=15?'high':s>=6?'med':'low',blocker=(t===2&&d>=2);
+    if(!built){var h='';for(var L=5;L>=1;L--){h+='<span class="ax">'+L+'</span>';for(var I=1;I<=5;I++){var v=L*I,col=v>=15?'var(--stop)':v>=6?'var(--amber)':'var(--ok)';h+='<span class="c" data-l="'+L+'" data-i="'+I+'" style="background:'+col+';opacity:.18"></span>';}}
+      h+='<span></span>';for(var I2=1;I2<=5;I2++)h+='<span class="ax">'+I2+'</span>';$('mx').innerHTML=h;built=true;}
+    document.querySelectorAll('#mx .c').forEach(function(c){c.classList.toggle('hit',+c.dataset.l===like&&+c.dataset.i===impact);});
+    $('sc').textContent=s;var bd=$('bd');bd.className='band '+(blocker?'high':band);bd.textContent=blocker?'Blocked':band==='high'?'High':band==='med'?'Medium':'Low';
+    $('det').textContent=blocker?'Not approved until training is off':band==='high'?'Escalate. Approve only with every condition.':band==='med'?'Approved with conditions':'Approved';
+    var c=[];
+    if(t===2)c.push(['b','Blocker','Contract and admin settings must turn off training on our data.']);
+    if(t===1)c.push(['c','Condition','Opt out of training before launch and confirm it in the admin console.']);
+    if(r===2)c.push(['c','Condition','Cap vendor retention in the DPA. Zero retention is the goal.']);
+    if(r===1)c.push(['c','Condition','Confirm 30-day deletion in writing and add it to the register.']);
+    if(a===2)c.push(['c','Condition','Cut scopes to read plus low-risk writes. No admin access.']);
+    if(a===1)c.push(['c','Condition','List the allowed write actions in the approval.']);
+    if(ro===2&&s>=6)c.push(['c','Condition','Start with a pilot group, then expand.']);
+    if(d>=2)c.push(['c','Condition','Staff guidance on what data can and can’t go in.']);
+    c.push(['c','Always','No CUI or export-controlled data, ever. Review again in 12 months.']);
+    if(c.length===1&&band==='low')c.unshift(['k','Clear','Standard track. Log it and move on.']);
+    $('conds').innerHTML=c.map(function(x){return '<li><i class="'+x[0]+'">'+x[1]+'</i><span>'+esc(x[2])+'</span></li>';}).join('');}
+  simCtrl();simRun();
+
+  /* tools window */
+  var T=[
+    {id:'ai',n:'AI tools',h:'AI tools privacy risk dashboard',d:'I scored every AI tool our staff use across five privacy categories and turned the result into the question people actually ask: can I use this tool for this task with this data? It also holds our staff guidance on AI meeting notes, AI output, and what to do after a mistake.',tags:['13 tools scored','5 data tiers','AI governance','JSON tool records']},
+    {id:'met',n:'Contract metrics',h:'Contract metrics dashboard',d:'Our intake system had the data but no view of it. I turned it into a dashboard for volume, turnaround, and what’s aging in the queue, and I built a refresh button right into it, so anyone on the team can pull the latest numbers themselves without waiting on me. Try the refresh, or click a month to compare it with last year.',tags:['Legal operations','Self-serve refresh','Year-over-year','JSON data model']},
+    {id:'dsar',n:'Requests',h:'Data subject request tracker',d:'I designed our request workflow from intake to response, with deadlines that count themselves down and a checklist of every system to search. It sits on top of the records of processing I maintain.',tags:['214 records','GDPR and CCPA','HTML + JS']},
+    {id:'map',n:'Data map',h:'Data map',d:'A visual version of our records of processing, so anyone can follow personal data from the system that holds it to why we use it. Hover a system.',tags:['Records of processing','HTML + SVG']},
+    {id:'hub',n:'Legal Hub',h:'Legal Hub for all staff',d:'A self-serve site with a contract process guide, this submit-by calculator, and a 10-minute contract training, so teams handle routine requests on their own and come to Legal earlier on the rest.',tags:['Self-serve','Training','Playbooks','HTML + JS']}
+  ];
+  var ti=0;
+  function tabs(){$('tabs').innerHTML=T.map(function(t,i){return '<button class="tab" role="tab" type="button" aria-selected="'+(i===ti)+'" data-i="'+i+'">'+esc(t.n)+'</button>';}).join('');
+    var t=T[ti];$('desc').innerHTML='<span class="label">Built by me</span><h3>'+esc(t.h)+'</h3><p>'+esc(t.d)+'</p><div class="tags">'+t.tags.map(function(g){return '<span class="tag">'+esc(g)+'</span>';}).join('')+'</div>';pane(t.id);}
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;ti=+b.dataset.i;tabs();});
+  $('tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ti=(ti+(e.key==='ArrowRight'?1:T.length-1))%T.length;tabs();var b=$('tabs').querySelector('[data-i="'+ti+'"]');b&&b.focus();}});
+  var SAMPLE='<span class="sample">Sample data</span>';
+  function pane(id){var p=$('pane');
+    if(id==='ai'){p.innerHTML=SAMPLE+'<div class="sentence">I want to <select id="task" aria-label="Task"><option value="draft">draft a document</option><option value="sum">summarize notes</option><option value="code">write code</option></select> with <select id="tier" aria-label="Data type"><option value="0">public info</option><option value="1" selected>internal data</option><option value="2">personal data</option><option value="3">confidential data</option><option value="4">government-restricted data</option></select></div><div class="rows" id="checker"></div>';
+      $('task').addEventListener('change',checker);$('tier').addEventListener('change',checker);checker();}
+    if(id==='met'){var vals=[24,31,28,35,30,42,33,38],prev=[19,22,25,24,21,30,27,26],lab=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],med=[9,8,8,7,7,6,7,7],q=[15,14,16,12,13,10,11,12],MX=44,cur=7;
+      var pts=prev.map(function(v,i){return ((i+.5)/8*100).toFixed(2)+','+(150-v/MX*150).toFixed(1);}).join(' ');
+      p.innerHTML='<div class="mhead">'+SAMPLE+'<span style="display:flex;align-items:center;gap:10px"><span class="stamp" id="stamp">Updated 2 hours ago</span><button type="button" class="refresh" id="refresh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Refresh</button></span></div>'+
+        '<div class="kpis"><div><b id="k1">38</b>completed<div class="delta" id="k1d"></div></div><div><b id="k2">7d</b>median turnaround</div><div><b id="k3">12</b>in the queue</div><div><b id="k4">Nov</b>month</div></div>'+
+        '<div class="chartwrap"><div class="chart" id="chart">'+vals.map(function(v,i){return '<button type="button" aria-label="'+lab[i]+': '+v+' completed, '+prev[i]+' last year" aria-pressed="'+(i===cur)+'" data-i="'+i+'" style="height:'+(v/MX*100)+'%"></button>';}).join('')+'</div>'+
+        '<svg class="yoy" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>'+
+        '<div class="axis">'+lab.map(function(l){return '<span>'+l+'</span>';}).join('')+'</div>'+
+        '<div class="legend"><span><i></i>2026</span><span><i class="ln"></i>2025</span></div>';
+      function show(i){cur=i;$('chart').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.i===i);});$('k1').textContent=vals[i];$('k2').textContent=med[i]+'d';$('k3').textContent=q[i];$('k4').textContent=lab[i];
+        var d=vals[i]-prev[i],pc=Math.round(d/prev[i]*100);$('k1d').textContent=(d>=0?'+':'')+d+' ('+(d>=0?'+':'')+pc+'%) vs. '+lab[i]+' 2025';$('k1d').style.color=d>=0?'var(--ok)':'var(--stop)';}
+      $('chart').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i);});
+      $('refresh').addEventListener('click',function(){var b=$('refresh');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');$('stamp').textContent='Refreshing…';
+        setTimeout(function(){vals[7]+=1;q[7]=Math.max(0,q[7]-1);var bar=$('chart').querySelector('[data-i="7"]');bar.style.height=(vals[7]/MX*100)+'%';show(7);$('stamp').textContent='Updated just now';},RM?0:900);});
+      show(7);}
+    if(id==='dsar'){var R=[['REQ-031','Access request, verified',12,'ok'],['REQ-030','Deletion, 4 of 6 systems searched',5,'cond'],['REQ-029','Correction, response drafted',2,'cond'],['REQ-027','Access request, closed',-1,'ok']];
+      p.innerHTML=SAMPLE+'<div class="rows">'+R.map(function(r){return '<div class="req"><span class="id">'+r[0]+'</span><span>'+r[1]+'</span><span class="v '+r[3]+'">'+(r[2]<0?'Done':r[2]+' days left')+'</span></div>';}).join('')+'</div><span class="small">Systems checklist: HR, CRM, email, learning platform, events, support</span>';}
+    if(id==='map'){p.innerHTML=SAMPLE+'<div class="map"><svg id="flow" viewBox="0 0 420 190" role="img" aria-label="Sample data flow from systems to purposes"></svg></div><span class="small" id="mapHint">Hover a system on the left.</span>';drawMap();}
+    if(id==='hub'){p.innerHTML=SAMPLE+'<div class="calc"><label for="ctype">What do you need Legal to review?</label><select id="ctype"><option value="3">NDA</option><option value="10" selected>Vendor or SaaS agreement</option><option value="15">Customer agreement</option><option value="20">Anything with AI or personal data</option></select><label for="need">When do you need it signed?</label><select id="need"></select><div class="answer" aria-live="polite"><span class="small">Send it to Legal by</span><b id="by">—</b><span class="small" id="byNote"></span></div></div>';
+      var need=$('need'),base=new Date();base.setHours(0,0,0,0);
+      [14,21,30,45].forEach(function(dd,i){var d=new Date(base);d.setDate(d.getDate()+dd);var o=document.createElement('option');o.value=d.toISOString();o.textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});if(i===1)o.selected=true;need.appendChild(o);});
+      function calc(){var x=new Date(need.value),n=+$('ctype').value,lead=n;while(n>0){x.setDate(x.getDate()-1);if(x.getDay()!==0&&x.getDay()!==6)n--;}
+        $('by').textContent=x<base?'Today, and flag it as urgent':x.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('byNote').textContent=lead+' business days of review time for this type (sample).';}
+      need.addEventListener('change',calc);$('ctype').addEventListener('change',calc);calc();}
+  }
+  var tools=[{n:'Enterprise AI assistant',max:3},{n:'Enterprise code assistant',max:3,only:'code'},{n:'AI meeting notetaker',max:2,only:'sum'},{n:'Consumer chatbot',max:0}];
+  function checker(){var task=$('task').value,tier=+$('tier').value;
+    $('checker').innerHTML=tools.map(function(t){var v,c;if(tier===4){v='Never';c='no';}else if(t.only&&t.only!==task){v='Not built for this';c='no';}else if(tier<=t.max){v=tier>=2?'With conditions':'Allowed';c=tier>=2?'cond':'ok';}else{v='Not with this data';c='no';}
+      return '<div class="row"><span class="dot" style="background:var(--'+(c==='ok'?'ok':c==='cond'?'amber':'stop')+')"></span><span>'+t.n+'</span><span class="v '+c+'">'+v+'</span></div>';}).join('');}
+  var SYS=['HR system','CRM','Email','Learning platform'],PUR=['Payroll','Member support','Events','Security'],LK=[[0,0],[0,3],[1,1],[1,2],[2,1],[2,3],[3,2]];
+  function drawMap(){var f=$('flow');if(!f)return;var sy=function(i){return 26+i*44;},s='';
+    LK.forEach(function(l){var y1=sy(l[0]),y2=sy(l[1]);s+='<path data-s="'+l[0]+'" d="M120 '+y1+' C 210 '+y1+', 210 '+y2+', 300 '+y2+'" fill="none" stroke="var(--accent)" stroke-opacity=".3" stroke-width="'+(5+((l[0]+l[1])%3)*3)+'"/>';});
+    SYS.forEach(function(n,i){s+='<g data-s="'+i+'" style="cursor:pointer"><rect x="8" y="'+(sy(i)-14)+'" width="112" height="28" rx="3" fill="var(--paper)" stroke="var(--rule)"/><text x="16" y="'+(sy(i)+4)+'" font-size="12" font-family="Albert Sans, sans-serif" fill="var(--ink)">'+n+'</text></g>';});
+    PUR.forEach(function(n,i){s+='<rect x="300" y="'+(sy(i)-14)+'" width="112" height="28" rx="3" fill="var(--ink)"/><text x="310" y="'+(sy(i)+4)+'" font-size="12" font-family="Albert Sans, sans-serif" fill="var(--paper)">'+n+'</text>';});
+    f.innerHTML=s;
+    f.querySelectorAll('g[data-s]').forEach(function(g){g.addEventListener('mouseenter',function(){var k=g.dataset.s;f.querySelectorAll('path').forEach(function(p){p.setAttribute('stroke-opacity',p.dataset.s===k?'.85':'.06');});var h=$('mapHint');if(h)h.textContent=SYS[+k]+' → '+LK.filter(function(l){return l[0]===+k;}).map(function(l){return PUR[l[1]];}).join(', ');});
+      g.addEventListener('mouseleave',function(){f.querySelectorAll('path').forEach(function(p){p.setAttribute('stroke-opacity','.3');});});});}
+  tabs();
+
+  /* route */
+  var HOPS=[
+    {org:'Internet2',role:'Data Privacy & Cybersecurity Attorney',when:'2024 – now',pts:['Built the AI governance program and serve on the cross-divisional AI Working Group.','Wrote the risk assessment standard and lead vendor, AI, and integration reviews.','Lead 200+ technology and commercial matters a year with a 7-day median turnaround, including an enterprise AI agreement for member institutions.','Advise on federal task orders, FAR and CUI requirements, and international agreements with GÉANT; product counsel on quantum networking.']},
+    {org:'Quarles & Brady LLP',role:'Data Privacy & Cybersecurity Associate',when:'2022 – 2024',pts:['Counseled Fortune 500 and technology clients under GDPR, CCPA/CPRA, HIPAA, and Canadian privacy law.','Negotiated data licensing and AdTech deals involving consumer data sharing and tracking technologies.','Ran privacy diligence on technology acquisitions and advised product teams on privacy-by-design.']},
+    {org:'Deloitte',role:'Senior Cyber Data Privacy Consultant',when:'2021 – 2022',pts:['Advised a global automaker on in-vehicle biometric data and autonomous driving.','Turned privacy law into product controls for connected vehicle, digital platform, and AI-enabled technologies.']},
+    {org:'DevTech Systems',role:'Data Privacy Analyst (Attorney-Level)',when:'2020 – 2022',pts:['Advised a USAID contractor on federal contract privacy and compliance clauses.']}
+  ];
+  $('route').innerHTML=HOPS.map(function(h,i){return '<button class="stop" type="button" aria-expanded="'+(i===0)+'" data-i="'+i+'"><span class="when">'+esc(h.when)+'</span><span class="pin"></span><span><span class="org">'+esc(h.org)+'</span><br><span class="role">'+esc(h.role)+'</span><ul'+(i===0?'':' hidden')+'>'+h.pts.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></span></button>';}).join('');
+  $('route').addEventListener('click',function(e){var b=e.target.closest('.stop');if(!b)return;var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);b.querySelector('ul').hidden=open;});
+
+
+  document.querySelectorAll('.rt').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});});
+  /* contact */
+  $('syn').addEventListener('click',function(){var L=$('hs'),steps=['→ hi, saw your site','← let’s connect','→ connection established'];L.innerHTML='';
+    steps.forEach(function(s,i){setTimeout(function(){var d=document.createElement('div');d.textContent=s;if(i===2)d.className='on';L.appendChild(d);},RM?0:i*500);});});
+  var cp=$('copy');cp.addEventListener('click',function(){var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy';},1600);};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('Shaniyaj95@gmail.com').then(done,function(){});});
+  $('yr').textContent=new Date().getFullYear();
+
+  /* palette */
+  var ACT=[{n:'Home',k:'Section',go:'#top'},{n:'How I work',k:'Section',go:'#how'},{n:'Run a review',k:'Section',go:'#review'},{n:'What I built',k:'Section',go:'#built'},{n:'Experience',k:'Section',go:'#experience'},{n:'Credentials',k:'Section',go:'#credentials'},{n:'Contact',k:'Section',go:'#contact'},{n:'Copy my email',k:'Action',fn:function(){cp.click();}},{n:'Toggle dark mode',k:'Action',fn:toggleTheme},{n:'Open LinkedIn',k:'Link',fn:function(){window.open('https://www.linkedin.com/in/Sjohnson2020/','_blank','noopener');}}];
+  var pal=$('pal'),pin=$('palIn'),pl=$('palList'),sel=0,cur=ACT;
+  function palRender(){var q=pin.value.toLowerCase();cur=ACT.filter(function(a){return a.n.toLowerCase().indexOf(q)>-1;});sel=Math.min(sel,Math.max(0,cur.length-1));
+    pl.innerHTML=cur.map(function(a,i){return '<li><button type="button" class="'+(i===sel?'sel':'')+'" data-i="'+i+'">'+esc(a.n)+'<small>'+a.k+'</small></button></li>';}).join('')||'<li class="small" style="padding:12px">No match</li>';}
+  function run(a){pal.close();if(a.go)document.querySelector(a.go).scrollIntoView({behavior:RM?'auto':'smooth'});else a.fn();}
+  function openPal(){pin.value='';sel=0;palRender();if(pal.showModal)pal.showModal();pin.focus();}
+  $('openPal').addEventListener('click',openPal);
+  document.addEventListener('keydown',function(e){var t=e.target.tagName;if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&t!=='INPUT'&&t!=='SELECT'&&t!=='TEXTAREA')){e.preventDefault();openPal();}});
+  pin.addEventListener('input',function(){sel=0;palRender();});
+  pin.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){sel=Math.min(cur.length-1,sel+1);palRender();e.preventDefault();}if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);palRender();e.preventDefault();}if(e.key==='Enter'&&cur[sel])run(cur[sel]);});
+  pl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)run(cur[+b.dataset.i]);});
+  pal.addEventListener('click',function(e){if(e.target===pal)pal.close();});
+})();
+</script>
+</body>
+</html>
