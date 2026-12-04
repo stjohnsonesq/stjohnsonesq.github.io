@@ -267,6 +267,25 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
 .me img{position:absolute;width:180%;max-width:none;height:auto;left:-27%;top:-40%}
 
 .lede strong,.head p strong,.note p strong,.cipt strong{color:var(--ink);font-weight:600}
+
+/* network layers */
+.layers{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,48px);align-items:center}
+.stack{display:flex;flex-direction:column;gap:10px;perspective:900px}
+.layer{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;text-align:left;transition:transform .25s,background .2s,border-color .2s;color:var(--ink)}
+.layer:nth-child(1){margin-inline:36px}.layer:nth-child(2){margin-inline:24px}.layer:nth-child(3){margin-inline:12px}
+.layer:hover{transform:translateX(4px)}
+.layer[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.layer .lv{font:600 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.layer[aria-pressed="true"] .lv{color:var(--accent-soft)}
+.layer b{font-weight:600;font-size:16px}
+.layer .pip{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.layer[aria-pressed="true"] .pip{background:var(--bg)}
+.ldetail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ldetail h3{font-size:24px;font-weight:500;letter-spacing:-.015em}
+.ldetail p{color:var(--muted)}
+.ldetail ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.ldetail li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+@media (max-width:860px){.layers{grid-template-columns:1fr}.layer:nth-child(n){margin-inline:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -276,7 +295,7 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
   <div class="wrap nav">
     <a class="mark" href="#top"><i>SJ</i><span>Shaniya T. Johnson</span></a>
     <div class="navr">
-      <nav class="links" aria-label="Sections"><a href="#how">How I work</a><a href="#review">Run a review</a><a href="#built">What I built</a><a href="#experience">Experience</a></nav>
+      <nav class="links" aria-label="Sections"><a href="#how">How I work</a><a href="#network">Network</a><a href="#review">Run a review</a><a href="#built">What I built</a><a href="#experience">Experience</a></nav>
       <button class="ib" id="openPal" type="button" aria-label="Jump to a section"><kbd>⌘K</kbd></button>
       <button class="ib" id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
       <a class="btn" href="#contact">Get in touch</a>
@@ -355,6 +374,18 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
     </div>
   </section>
 
+
+  <section class="block" id="network">
+    <div class="head">
+      <span class="label">Network &amp; infrastructure</span>
+      <h2>Counsel to the network behind U.S. research.</h2>
+      <p>Internet2 runs the national research and education network, connecting U.S. colleges, universities, and research institutions to each other, to the cloud, and to federal partners. I work across every layer of it. Pick one.</p>
+    </div>
+    <div class="layers">
+      <div class="stack" id="stack" role="group" aria-label="Network layers"></div>
+      <div class="ldetail" id="ldetail" aria-live="polite"></div>
+    </div>
+  </section>
   <section class="block" id="review">
     <div class="head">
       <span class="label">Run a review</span>
@@ -542,6 +573,19 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
   $('sideE').addEventListener('click',function(){side='E';xlRender();});
   xlRender();
 
+
+  /* network layers */
+  var LY=[
+    {lv:'Emerging',t:'Quantum networking',h:'Quantum networking',p:'I’m product counsel as our engineers work on quantum networking, brought in early so legal, privacy, and contract questions get answered while the work is still being designed.',li:['Early-stage product counseling with network engineers and architects','Flagging legal, privacy, and contract questions while the design can still change','Same playbook I use for any new service: in the room early, conditions instead of roadblocks']},
+    {lv:'Global',t:'International R&E networks',h:'International research networks',p:'Research doesn’t stop at the border, so neither do our agreements. I advise on our agreements with GÉANT, the European research and education network.',li:['International agreements with GÉANT','Feasibility study for a U.S. tender through OCRE, Europe’s cloud procurement framework']},
+    {lv:'Services',t:'Cloud & AI services',h:'Cloud and AI services for members',p:'On top of the network, Internet2 offers cloud and AI services that colleges and universities sign onto together. I negotiate the terms they rely on.',li:['Enterprise AI SaaS agreement negotiated on behalf of member institutions','Version 2 of the NET+ AI Addendum, reconciling redlines from three universities','Customer agreements with institutions and state systems, including state procurement addenda']},
+    {lv:'Foundation',t:'National backbone',h:'The national network',p:'The physical network is where federal work, telecom partners, and security requirements meet. I review the agreements that keep it running.',li:['Federal task orders for network work, including FAR flow-downs and CUI requirements','Telecom NDAs covering subcontractor access and federal compliance obligations','Security and incident-notice terms with network and infrastructure vendors']}
+  ];
+  var li=3;
+  function layers(){$('stack').innerHTML=LY.map(function(l,i){return '<button type="button" class="layer" aria-pressed="'+(i===li)+'" data-i="'+i+'"><span class="pip"></span><span><span class="lv">'+esc(l.lv)+'</span><br><b>'+esc(l.t)+'</b></span><span aria-hidden="true">→</span></button>';}).join('');
+    var l=LY[li];$('ldetail').innerHTML='<span class="label">'+esc(l.lv)+'</span><h3>'+esc(l.h)+'</h3><p>'+esc(l.p)+'</p><ul>'+l.li.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+  $('stack').addEventListener('click',function(e){var b=e.target.closest('.layer');if(!b)return;li=+b.dataset.i;layers();});
+  layers();
   /* simulator */
   var Q=[
     {q:'What data can it reach?',o:['Public','Internal','Personal','Confidential'],v:2},
@@ -650,7 +694,7 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
   $('yr').textContent=new Date().getFullYear();
 
   /* palette */
-  var ACT=[{n:'Home',k:'Section',go:'#top'},{n:'How I work',k:'Section',go:'#how'},{n:'Run a review',k:'Section',go:'#review'},{n:'What I built',k:'Section',go:'#built'},{n:'Experience',k:'Section',go:'#experience'},{n:'Credentials',k:'Section',go:'#credentials'},{n:'Contact',k:'Section',go:'#contact'},{n:'Copy my email',k:'Action',fn:function(){cp.click();}},{n:'Toggle dark mode',k:'Action',fn:toggleTheme},{n:'Open LinkedIn',k:'Link',fn:function(){window.open('https://www.linkedin.com/in/Sjohnson2020/','_blank','noopener');}}];
+  var ACT=[{n:'Home',k:'Section',go:'#top'},{n:'How I work',k:'Section',go:'#how'},{n:'Network & infrastructure',k:'Section',go:'#network'},{n:'Run a review',k:'Section',go:'#review'},{n:'What I built',k:'Section',go:'#built'},{n:'Experience',k:'Section',go:'#experience'},{n:'Credentials',k:'Section',go:'#credentials'},{n:'Contact',k:'Section',go:'#contact'},{n:'Copy my email',k:'Action',fn:function(){cp.click();}},{n:'Toggle dark mode',k:'Action',fn:toggleTheme},{n:'Open LinkedIn',k:'Link',fn:function(){window.open('https://www.linkedin.com/in/Sjohnson2020/','_blank','noopener');}}];
   var pal=$('pal'),pin=$('palIn'),pl=$('palList'),sel=0,cur=ACT;
   function palRender(){var q=pin.value.toLowerCase();cur=ACT.filter(function(a){return a.n.toLowerCase().indexOf(q)>-1;});sel=Math.min(sel,Math.max(0,cur.length-1));
     pl.innerHTML=cur.map(function(a,i){return '<li><button type="button" class="'+(i===sel?'sel':'')+'" data-i="'+i+'">'+esc(a.n)+'<small>'+a.k+'</small></button></li>';}).join('')||'<li class="small" style="padding:12px">No match</li>';}
