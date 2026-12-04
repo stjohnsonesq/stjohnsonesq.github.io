@@ -20,18 +20,18 @@
 :root{
   --bg:#fbfbf9; --paper:#ffffff; --soft:#f3f4f1; --ink:#171818; --muted:#565a5f; --rule:#e6e6e1;
   --accent:#4d7382; --accent-soft:#e6eef0;
-  --ok:#3d7354; --ok-soft:#e5efe8; --amber:#97682a; --amber-soft:#f4ebdc; --stop:#a2463e; --stop-soft:#f5e3e0;
+  --ok:#3d7354; --ok-soft:#e5efe8; --r-low:#2e8b57; --r-med:#e09b1a; --r-high:#cf3f33; --amber:#97682a; --amber-soft:#f4ebdc; --stop:#a2463e; --stop-soft:#f5e3e0;
   --font:"Albert Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#111314; --paper:#171a1c; --soft:#1d2123; --ink:#ececE8; --muted:#a0a5aa; --rule:#2a2f32;
   --accent:#8fb3c1; --accent-soft:#1f3038;
-  --ok:#86c79f; --ok-soft:#18291f; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}}
+  --ok:#86c79f; --ok-soft:#18291f; --r-low:#3fae70; --r-med:#f0ad2e; --r-high:#ef5a4c; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#111314; --paper:#171a1c; --soft:#1d2123; --ink:#ececE8; --muted:#a0a5aa; --rule:#2a2f32;
   --accent:#8fb3c1; --accent-soft:#1f3038;
-  --ok:#86c79f; --ok-soft:#18291f; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}
+  --ok:#86c79f; --ok-soft:#18291f; --r-low:#3fae70; --r-med:#f0ad2e; --r-high:#ef5a4c; --amber:#e1b46e; --amber-soft:#30261a; --stop:#e79a92; --stop-soft:#35201d; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -121,8 +121,13 @@ section.block{padding-block:110px 0;display:flex;flex-direction:column;gap:36px;
 
 .sim{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
 .panel{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:20px;min-width:0}
-.q{display:grid;gap:9px}
-.q .ql{font-size:15px;font-weight:500}
+.steps{display:flex;flex-direction:column;gap:0;counter-reset:st}
+.q{display:grid;grid-template-columns:30px 1fr;column-gap:14px;row-gap:8px;position:relative;padding-bottom:20px}
+.q:last-child{padding-bottom:4px}
+.q::before{counter-increment:st;content:counter(st);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 13px var(--font);position:relative;z-index:1}
+.q:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:32px;bottom:2px;width:1px;background:var(--rule)}
+.q .stl{font:600 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.q .ql{font-size:15.5px;font-weight:600;align-self:center}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--rule);background:transparent;border-radius:3px;padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--muted);transition:all .15s}
 .seg button:hover{color:var(--ink);border-color:var(--muted)}
@@ -130,16 +135,17 @@ section.block{padding-block:110px 0;display:flex;flex-direction:column;gap:36px;
 .sim-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
 .mx{display:grid;grid-template-columns:12px repeat(5,28px);grid-template-rows:repeat(5,28px) 12px;gap:4px;font-size:10px;color:var(--muted)}
 .mx .c{border-radius:3px;transition:opacity .3s,box-shadow .3s}
-.mx .c.hit{opacity:1!important;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+.mx .c.hit{opacity:1!important;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink);transform:scale(1.08)}
 .mx .ax{display:grid;place-items:center}
 .score b{display:block;font:500 60px/1 var(--font);letter-spacing:-.04em}
 .band{display:inline-block;font:500 11.5px var(--font);letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:3px;margin-top:8px}
-.band.low{background:var(--ok-soft);color:var(--ok)} .band.med{background:var(--amber-soft);color:var(--amber)} .band.high{background:var(--stop-soft);color:var(--stop)}
+.band{color:#fff!important;font-weight:600}.band.low{background:var(--r-low)} .band.med{background:var(--r-med)} .band.high{background:var(--r-high)}
+.score b.low{color:var(--r-low)} .score b.med{color:var(--r-med)} .score b.high{color:var(--r-high)}
 .det{font-size:20px;font-weight:400;margin-top:4px}
 .conds{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
 .conds li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14.5px;padding:11px 0;border-bottom:1px solid var(--rule)}
 .conds li i{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
-.conds li i.c{color:var(--amber)} .conds li i.b{color:var(--stop)} .conds li i.k{color:var(--ok)}
+.conds li i{justify-self:start;align-self:start;padding:3px 7px!important;border-radius:3px;color:#fff;font-weight:600}.conds li i.c{background:var(--r-med)} .conds li i.b{background:var(--r-high)} .conds li i.k{background:var(--r-low)}
 @media (max-width:900px){.sim{grid-template-columns:1fr}}
 
 .win{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
@@ -544,17 +550,17 @@ dialog.pal::backdrop{background:rgba(20,22,24,.25);backdrop-filter:blur(3px)}
     {q:'Does the vendor train on it?',o:['No','Unless we opt out','Yes'],v:0},
     {q:'How does it roll out?',o:['Admin-controlled','Pilot group','Everyone at once'],v:2}
   ];
-  function simCtrl(){$('simCtrl').innerHTML=Q.map(function(q,qi){return '<div class="q"><span class="ql">'+esc(q.q)+'</span><div class="seg" role="group" aria-label="'+esc(q.q)+'">'+q.o.map(function(o,oi){return '<button type="button" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+(q.v===oi)+'">'+esc(o)+'</button>';}).join('')+'</div></div>';}).join('')+'<span class="small">Simplified demo with sample logic. The real standard scores six domains across three review tracks.</span>';}
+  var STEP=['Data','Access','Retention','Training','Rollout'];function simCtrl(){$('simCtrl').innerHTML='<div class="steps">'+Q.map(function(q,qi){return '<div class="q"><span class="ql"><span class="stl">Step '+(qi+1)+' · '+STEP[qi]+'</span>'+esc(q.q)+'</span><div class="seg" role="group" aria-label="'+esc(q.q)+'">'+q.o.map(function(o,oi){return '<button type="button" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+(q.v===oi)+'">'+esc(o)+'</button>';}).join('')+'</div></div>';}).join('')+'</div><span class="small">Simplified demo with sample logic. The real standard scores six domains across three review tracks.</span>';}
   $('simCtrl').addEventListener('click',function(e){var b=e.target.closest('button[data-q]');if(!b)return;Q[+b.dataset.q].v=+b.dataset.o;simCtrl();simRun();});
   var built=false;
   function simRun(){
     var d=Q[0].v,a=Q[1].v,r=Q[2].v,t=Q[3].v,ro=Q[4].v;
     var impact=Math.min(5,1+d+(a===2?1:0)),like=Math.min(5,Math.max(1,1+a+r+(t===2?2:t)+(ro===2?1:0)-(d===0?1:0)));
     var s=impact*like,band=s>=15?'high':s>=6?'med':'low',blocker=(t===2&&d>=2);
-    if(!built){var h='';for(var L=5;L>=1;L--){h+='<span class="ax">'+L+'</span>';for(var I=1;I<=5;I++){var v=L*I,col=v>=15?'var(--stop)':v>=6?'var(--amber)':'var(--ok)';h+='<span class="c" data-l="'+L+'" data-i="'+I+'" style="background:'+col+';opacity:.18"></span>';}}
+    if(!built){var h='';for(var L=5;L>=1;L--){h+='<span class="ax">'+L+'</span>';for(var I=1;I<=5;I++){var v=L*I,col=v>=15?'var(--r-high)':v>=6?'var(--r-med)':'var(--r-low)';h+='<span class="c" data-l="'+L+'" data-i="'+I+'" style="background:'+col+';opacity:.42"></span>';}}
       h+='<span></span>';for(var I2=1;I2<=5;I2++)h+='<span class="ax">'+I2+'</span>';$('mx').innerHTML=h;built=true;}
     document.querySelectorAll('#mx .c').forEach(function(c){c.classList.toggle('hit',+c.dataset.l===like&&+c.dataset.i===impact);});
-    $('sc').textContent=s;var bd=$('bd');bd.className='band '+(blocker?'high':band);bd.textContent=blocker?'Blocked':band==='high'?'High':band==='med'?'Medium':'Low';
+    $('sc').textContent=s;$('sc').className=(blocker?'high':band);var bd=$('bd');bd.className='band '+(blocker?'high':band);bd.textContent=blocker?'Blocked':band==='high'?'High':band==='med'?'Medium':'Low';
     $('det').textContent=blocker?'Not approved until training is off':band==='high'?'Escalate. Approve only with every condition.':band==='med'?'Approved with conditions':'Approved';
     var c=[];
     if(t===2)c.push(['b','Blocker','Contract and admin settings must turn off training on our data.']);
